@@ -10,6 +10,7 @@ Shows how to perform elementwise operations on vectors.
 import cuda.tile as ct
 import cupy as cp
 import numpy as np
+import pytest
 
 
 @ct.kernel
@@ -28,6 +29,14 @@ def vector_add(a, b, c, tile_size: ct.Constant[int]):
     ct.store(c, index=(pid,), tile=result)
 
 
+def _cuda_usable() -> bool:
+    try:
+        return cp.cuda.runtime.getDeviceCount() > 0
+    except cp.cuda.runtime.CUDARuntimeError:
+        return False
+
+
+@pytest.mark.skipif(not _cuda_usable(), reason="Requires a usable CUDA device.")
 def test():
     # Create input data
     vector_size = 2**12
