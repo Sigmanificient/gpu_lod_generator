@@ -73,23 +73,28 @@ def _triangle_box_intersects(
     # triangle and voxel cannot intersect.
     separated = (
         _separated_on_axis(
-            v0x, v0y, v0z, v1x, v1y, v1z, v2x, v2y, v2z,
-            1.0, 0.0, 0.0, EPS,
+            v0x, v0y, v0z, v1x, v1y, v1z, v2x, v2y, v2z, 1.0, 0.0, 0.0, EPS
         )
         | _separated_on_axis(
-            v0x, v0y, v0z, v1x, v1y, v1z, v2x, v2y, v2z,
-            0.0, 1.0, 0.0, EPS,
+            v0x, v0y, v0z, v1x, v1y, v1z, v2x, v2y, v2z, 0.0, 1.0, 0.0, EPS
         )
         | _separated_on_axis(
-            v0x, v0y, v0z, v1x, v1y, v1z, v2x, v2y, v2z,
-            0.0, 0.0, 1.0, EPS,
+            v0x, v0y, v0z, v1x, v1y, v1z, v2x, v2y, v2z, 0.0, 0.0, 1.0, EPS
         )
     )
 
     # The triangle's own face normal is the cross product of two edges.
     # It is the fourth SAT axis.
     separated = separated | _separated_on_axis(
-        v0x, v0y, v0z, v1x, v1y, v1z, v2x, v2y, v2z,
+        v0x,
+        v0y,
+        v0z,
+        v1x,
+        v1y,
+        v1z,
+        v2x,
+        v2y,
+        v2z,
         e0y * e1z - e0z * e1y,
         e0z * e1x - e0x * e1z,
         e0x * e1y - e0y * e1x,
@@ -99,42 +104,33 @@ def _triangle_box_intersects(
     # The remaining nine SAT axes are each triangle edge crossed with each
     # cube axis. For example, edge x X = (0, edge.z, -edge.y).
     separated = separated | _separated_on_axis(
-        v0x, v0y, v0z, v1x, v1y, v1z, v2x, v2y, v2z,
-        0.0, e0z, -e0y, EPS,
+        v0x, v0y, v0z, v1x, v1y, v1z, v2x, v2y, v2z, 0.0, e0z, -e0y, EPS
     )
     separated = separated | _separated_on_axis(
-        v0x, v0y, v0z, v1x, v1y, v1z, v2x, v2y, v2z,
-        -e0z, 0.0, e0x, EPS,
+        v0x, v0y, v0z, v1x, v1y, v1z, v2x, v2y, v2z, -e0z, 0.0, e0x, EPS
     )
     separated = separated | _separated_on_axis(
-        v0x, v0y, v0z, v1x, v1y, v1z, v2x, v2y, v2z,
-        e0y, -e0x, 0.0, EPS,
+        v0x, v0y, v0z, v1x, v1y, v1z, v2x, v2y, v2z, e0y, -e0x, 0.0, EPS
     )
 
     separated = separated | _separated_on_axis(
-        v0x, v0y, v0z, v1x, v1y, v1z, v2x, v2y, v2z,
-        0.0, e1z, -e1y, EPS,
+        v0x, v0y, v0z, v1x, v1y, v1z, v2x, v2y, v2z, 0.0, e1z, -e1y, EPS
     )
     separated = separated | _separated_on_axis(
-        v0x, v0y, v0z, v1x, v1y, v1z, v2x, v2y, v2z,
-        -e1z, 0.0, e1x, EPS,
+        v0x, v0y, v0z, v1x, v1y, v1z, v2x, v2y, v2z, -e1z, 0.0, e1x, EPS
     )
     separated = separated | _separated_on_axis(
-        v0x, v0y, v0z, v1x, v1y, v1z, v2x, v2y, v2z,
-        e1y, -e1x, 0.0, EPS,
+        v0x, v0y, v0z, v1x, v1y, v1z, v2x, v2y, v2z, e1y, -e1x, 0.0, EPS
     )
 
     separated = separated | _separated_on_axis(
-        v0x, v0y, v0z, v1x, v1y, v1z, v2x, v2y, v2z,
-        0.0, e2z, -e2y, EPS,
+        v0x, v0y, v0z, v1x, v1y, v1z, v2x, v2y, v2z, 0.0, e2z, -e2y, EPS
     )
     separated = separated | _separated_on_axis(
-        v0x, v0y, v0z, v1x, v1y, v1z, v2x, v2y, v2z,
-        -e2z, 0.0, e2x, EPS,
+        v0x, v0y, v0z, v1x, v1y, v1z, v2x, v2y, v2z, -e2z, 0.0, e2x, EPS
     )
     separated = separated | _separated_on_axis(
-        v0x, v0y, v0z, v1x, v1y, v1z, v2x, v2y, v2z,
-        e2y, -e2x, 0.0, EPS,
+        v0x, v0y, v0z, v1x, v1y, v1z, v2x, v2y, v2z, e2y, -e2x, 0.0, EPS
     )
 
     # An intersection exists only when none of the 13 axes separates them.
@@ -221,10 +217,7 @@ def triangle_centric_kernel(
         v2z = p2z - center_z
 
         intersects = _triangle_box_intersects(
-            v0x, v0y, v0z,
-            v1x, v1y, v1z,
-            v2x, v2y, v2z,
-            EPS,
+            v0x, v0y, v0z, v1x, v1y, v1z, v2x, v2y, v2z, EPS
         )
         hit = mask & intersects
 

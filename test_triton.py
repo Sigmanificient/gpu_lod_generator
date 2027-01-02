@@ -1,8 +1,9 @@
 import os
+
+import pytest
 import torch
 import triton
 import triton.language as tl
-
 
 DEVICE = "cpu" if os.environ.get("TRITON_INTERPRET") == "1" else "cuda"
 
@@ -23,6 +24,10 @@ def vector_add(
     tl.store(c + offsets, x + y, mask=mask)
 
 
+@pytest.mark.skipif(
+    DEVICE == "cuda" and not torch.cuda.is_available(),
+    reason="Requires CUDA or TRITON_INTERPRET=1.",
+)
 def test():
     n = 4096
     a = torch.rand(n, device=DEVICE)

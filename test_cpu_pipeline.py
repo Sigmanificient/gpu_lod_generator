@@ -6,19 +6,7 @@ from gpu_lod_generator.preprocessing import PreprocessingPipeline
 def test_preprocess_mesh_on_cpu(tmp_path):
     mesh_path = tmp_path / "tetrahedron.obj"
     mesh_path.write_text(
-        "\n".join(
-            [
-                "v -1 -1 -1",
-                "v 1 -1 -1",
-                "v 0 1 -1",
-                "v 0 0 1",
-                "f 1 3 2",
-                "f 1 2 4",
-                "f 2 3 4",
-                "f 3 1 4",
-                "",
-            ]
-        )
+        "v -1 -1 -1\nv 1 -1 -1\nv 0 1 -1\nv 0 0 1\nf 1 3 2\nf 1 2 4\nf 2 3 4\nf 3 1 4\n"
     )
 
     result = PreprocessingPipeline(N=8, device="cpu").run(str(mesh_path))
