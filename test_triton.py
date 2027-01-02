@@ -5,7 +5,6 @@ import torch
 import triton
 import triton.language as tl
 
-
 DEVICE = "cpu" if os.environ.get("TRITON_INTERPRET") == "1" else "cuda"
 
 

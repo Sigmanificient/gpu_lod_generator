@@ -5,7 +5,6 @@ from typing import Literal
 
 import torch
 
-
 VoxelizationMethod = Literal["triangle-centric", "voxel-centric"]
 
 

@@ -3,7 +3,6 @@
 import os
 
 import torch
-import triton
 
 from ..preprocessing.grid_mesh import GridMesh
 from .kernels import triangle_centric_kernel
@@ -28,10 +27,7 @@ def voxelize_triangle_centric(
         raise ValueError("occupancy_flags and GridMesh must use the same device.")
     if not occupancy_flags.is_contiguous():
         raise ValueError("occupancy_flags must be contiguous.")
-    if (
-        occupancy_flags.shape
-        != (grid_mesh.grid_resolution,) * 3
-    ):
+    if occupancy_flags.shape != (grid_mesh.grid_resolution,) * 3:
         raise ValueError("occupancy_flags must have shape [N, N, N].")
 
     triangle_count = grid_mesh.faces.shape[0]
@@ -43,8 +39,7 @@ def voxelize_triangle_centric(
         and os.environ.get("TRITON_INTERPRET") != "1"
     ):
         raise RuntimeError(
-            "CPU voxelization requires Triton's interpreter; set "
-            "TRITON_INTERPRET=1."
+            "CPU voxelization requires Triton's interpreter; set TRITON_INTERPRET=1."
         )
 
     vertices_grid = grid_mesh.vertices_grid.contiguous()

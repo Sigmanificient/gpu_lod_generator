@@ -40,7 +40,7 @@ class DeviceTimer:
             self.start_event = torch.cuda.Event(enable_timing=True)
             self.end_event = torch.cuda.Event(enable_timing=True)
 
-    def __enter__(self) -> "DeviceTimer":
+    def __enter__(self) -> "DeviceTimer":  # noqa: PYI034 (Self is py3.11+)
         """Record the start time or event."""
         if self.device.type == "cuda":
             if self.start_event is None:

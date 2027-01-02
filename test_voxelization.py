@@ -7,7 +7,8 @@ from gpu_lod_generator.preprocessing import GridMesh
 from gpu_lod_generator.voxelization import VoxelizationPipeline
 
 
-def _grid_mesh(device: torch.device = torch.device("cpu")) -> GridMesh:
+def _grid_mesh(device: torch.device | None = None) -> GridMesh:
+    device = device if device is not None else torch.device("cpu")
     return GridMesh(
         vertices_grid=torch.tensor(
             [

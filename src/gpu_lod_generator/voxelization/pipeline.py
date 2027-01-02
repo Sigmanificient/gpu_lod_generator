@@ -32,9 +32,7 @@ class VoxelizationPipeline:
             ValueError: If the strategy or a block size is invalid.
         """
         if method not in {"triangle-centric", "voxel-centric"}:
-            raise ValueError(
-                "method must be 'triangle-centric' or 'voxel-centric'."
-            )
+            raise ValueError("method must be 'triangle-centric' or 'voxel-centric'.")
         self._check_block_size("block_tri", block_tri)
         self._check_block_size("block_voxel", block_voxel)
 
